@@ -19,7 +19,7 @@ export class SeoService {
 
   private readonly DEFAULT_TITLE = 'Suprabhat Kumar S.C.B | Full-Stack Systems & AI Engineer';
   private readonly DEFAULT_DESC = 'Personal portfolio of Suprabhat Kumar S.C.B — specializing in high-throughput distributed microservices, Spring Boot, Kafka, Angular, and Agentic AI workflows.';
-  private readonly DEFAULT_IMAGE = 'https://suprabhatbanerjee.github.io/assets/images/og-image.svg';
+  private readonly DEFAULT_IMAGE = 'assets/images/og-image.svg';
   private readonly SITE_NAME = 'Suprabhat Banerjee Portfolio';
 
   public updateMetadata(config: Partial<SeoConfig>): void {

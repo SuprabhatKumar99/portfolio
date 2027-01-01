@@ -1,20 +1,66 @@
-<div class="min-h-screen flex flex-col bg-slate-50 dark:bg-cyber-bg text-slate-900 dark:text-cyber-text font-sans antialiased selection:bg-cyber-cyan selection:text-cyber-bg transition-colors duration-300">
-  
-  <!-- Subtle Cyber Grid Background -->
-  <div class="fixed inset-0 bg-cyber-grid pointer-events-none opacity-40 -z-20"></div>
-  
-  <!-- Subtle Scanline overlay for futuristic feel -->
-  <div class="fixed inset-0 bg-scanline-pattern pointer-events-none opacity-20 -z-10"></div>
+<div class="min-h-screen flex flex-col overflow-x-clip" [class.is-ready]="ui.ready()" style="background-color: var(--bg); color: var(--fg);">
+  <!-- Subtle architectural noise grain -->
+  <div class="noise-overlay" aria-hidden="true"></div>
 
-  <!-- Application Shell Header -->
+  <!-- Top scroll progress hairline -->
+  <div id="scroll-line" [style.width.%]="scrollProgress()" aria-hidden="true"></div>
+
+  <!-- Fast Editorial Preloader Curtain -->
+  <div class="studio-preloader" [class.is-done]="ui.preloaderDone()" aria-hidden="true">
+    <div class="flex items-center justify-between font-mono-tech text-xs uppercase tracking-[0.2em]" style="color: var(--fg-muted);">
+      <span>Suprabhat Kumar | S.C.B</span>
+      <span>Portfolio</span>
+    </div>
+    <div class="flex items-end justify-between gap-6">
+      <div class="font-syne font-extrabold text-[clamp(3rem,10vw,8rem)] leading-none tracking-[-0.05em]">
+        {{ loaderPct().toString().padStart(2, '0') }}
+      </div>
+      <div class="font-mono-tech text-[11px] uppercase tracking-widest pb-3" style="color: var(--accent);">
+        Initializing Studio
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Magnetic Cursor (desktop pointer: fine only) -->
+  <div class="cursor-dot" [style.transform]="cursorDotStyle.transform" aria-hidden="true"></div>
+  <div
+    class="cursor-ring"
+    [class.is-active]="cursorActive()"
+    [style.transform]="cursorRingStyle.transform"
+    aria-hidden="true">
+    @if (cursorActive()) {
+      <span>{{ cursorLabel() }}</span>
+    }
+  </div>
+
+  <!-- Floating Hover Preview Window for Archive Index Rows -->
+  <div
+    class="floating-preview"
+    [class.is-visible]="ui.floatingPreview().visible && ui.floatingPreview().image"
+    [style.left.px]="ui.floatingPreview().x"
+    [style.top.px]="ui.floatingPreview().y"
+    style="background-color: var(--bg-elevated);"
+    aria-hidden="true">
+    @if (ui.floatingPreview().image; as previewImg) {
+      <img [src]="previewImg" alt="" class="w-full h-full object-contain bg-[#0B0F19]" />
+    }
+  </div>
+
+  <!-- Editorial Hairline Header -->
   <app-navbar></app-navbar>
 
-  <!-- Dynamic Routed Content -->
-  <main id="main-content" class="flex-1 w-full" tabindex="-1">
+  <!-- Routed Content -->
+  <main id="top" class="flex-1 w-full pt-16" tabindex="-1">
     <router-outlet></router-outlet>
   </main>
 
-  <!-- Application Shell Footer -->
+  <!-- Editorial Hairline Footer -->
   <app-footer></app-footer>
 
+  <!-- Global Interactive Overlays -->
+  <app-case-study-drawer></app-case-study-drawer>
+  <app-resume-modal></app-resume-modal>
+  <app-command-palette></app-command-palette>
+  <app-cli-modal></app-cli-modal>
+  <app-toast></app-toast>
 </div>

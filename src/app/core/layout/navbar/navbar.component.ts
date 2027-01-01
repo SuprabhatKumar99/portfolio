@@ -1,152 +1,283 @@
-import { Component, inject, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterModule, RouterLinkActive } from '@angular/router';
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  PLATFORM_ID,
+  inject,
+  signal
+} from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { Router, RouterModule } from '@angular/router';
 import { ThemeService } from '../../theme/theme.service';
+import { StudioUiService } from '../../studio/studio-ui.service';
+import { STUDIO_PROFILE, StudioTheme, THEME_LABELS } from '../../../data/studio.data';
+import { formatIstClock } from '../../studio/studio.logic';
 
-interface NavItem {
+interface NavAnchor {
   label: string;
-  path: string;
-  code: string;
+  num: string;
+  sectionId: string;
 }
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [CommonModule, RouterModule, RouterLinkActive],
+  imports: [CommonModule, RouterModule],
   template: `
-    <header class="sticky top-0 z-50 w-full backdrop-blur-md bg-cyber-bg/85 dark:bg-cyber-bg/90 border-b border-cyber-border transition-colors duration-300">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        
-        <!-- Logo / Terminal Identifier -->
-        <a routerLink="/" class="flex items-center space-x-2 group focus:outline-none focus:ring-2 focus:ring-cyber-cyan rounded-md p-1" aria-label="Portfolio Home">
-          <div class="w-8 h-8 rounded bg-cyber-surface border border-cyber-cyan/40 flex items-center justify-center group-hover:border-cyber-cyan group-hover:shadow-neon-cyan transition-all">
-            <span class="text-cyber-cyan font-mono font-bold text-sm">&gt;_</span>
-          </div>
-          <div class="flex flex-col">
-            <span class="font-mono text-sm font-bold tracking-wider text-slate-900 dark:text-white group-hover:text-cyber-cyan transition-colors">
-              SUPRABHAT<span class="text-cyber-cyan">.SYS</span>
-            </span>
-            <span class="text-[10px] font-mono text-slate-500 dark:text-cyber-dim tracking-tight">v2.6 // DISTRIBUTED_ENG</span>
-          </div>
+    <header
+      class="fixed top-0 left-0 right-0 z-50 h-16 hairline-b backdrop-blur-md transition-colors duration-300"
+      style="background-color: var(--glass);">
+      <div class="max-w-[1440px] mx-auto h-full px-4 sm:px-8 lg:px-12 flex items-center justify-between gap-4">
+        <!-- Brand Mark -->
+        <a
+          routerLink="/"
+          (click)="scrollTop($event)"
+          class="flex items-center gap-2 shrink-0 group focus:outline-none min-w-0"
+          aria-label="Portfolio Home">
+          <span
+            class="w-2.5 h-2.5 rounded-full shrink-0 transition-transform group-hover:scale-125"
+            style="background-color: var(--accent);">
+          </span>
+          <span class="font-syne font-bold text-xs sm:text-[15px] tracking-tight whitespace-nowrap hidden sm:inline">
+            {{ profile.shortName }}
+          </span>
+          <span class="font-syne font-bold text-xs tracking-tight whitespace-nowrap sm:hidden">
+            {{ profile.compactName }}
+          </span>
         </a>
 
         <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex items-center space-x-1 lg:space-x-2" aria-label="Main Navigation">
-          @for (item of navItems; track item.path) {
-            <a 
-              [routerLink]="item.path" 
-              routerLinkActive="text-cyber-cyan border-cyber-cyan/60 bg-cyber-cyan/5 dark:bg-cyber-cyan/10 shadow-sm"
-              [routerLinkActiveOptions]="{ exact: item.path === '/' }"
-              class="px-3 py-1.5 text-xs lg:text-sm font-mono tracking-wide text-slate-600 dark:text-slate-300 hover:text-cyber-cyan dark:hover:text-cyber-cyan border border-transparent hover:border-cyber-cyan/30 rounded transition-all focus:outline-none focus:ring-2 focus:ring-cyber-cyan">
-              <span class="text-cyber-cyan/60 text-[10px] mr-1">{{ item.code }}</span>
-              {{ item.label }}
+        <nav class="hidden xl:flex items-center gap-6" aria-label="Primary Navigation">
+          @for (item of navItems; track item.sectionId) {
+            <a
+              [href]="'#' + item.sectionId"
+              (click)="goToSection($event, item.sectionId)"
+              class="text-xs font-mono-tech uppercase tracking-[0.14em] transition-opacity hover:opacity-100 whitespace-nowrap"
+              style="color: var(--fg-muted);">
+              <span style="color: var(--accent);">{{ item.num }}</span> {{ item.label }}
             </a>
           }
         </nav>
 
-        <!-- Right Action Controls -->
-        <div class="flex items-center space-x-3">
-          <!-- Theme Toggle -->
-          <button 
-            (click)="themeService.toggleTheme()" 
-            class="p-2 rounded-lg bg-slate-100 dark:bg-cyber-surface border border-slate-200 dark:border-cyber-border text-slate-700 dark:text-cyber-cyan hover:border-cyber-cyan focus:outline-none focus:ring-2 focus:ring-cyber-cyan transition-all"
-            [attr.aria-label]="themeService.currentTheme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'">
-            @if (themeService.currentTheme() === 'dark') {
-              <!-- Sun icon -->
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-cyber-amber" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-              </svg>
-            } @else {
-              <!-- Moon icon -->
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-cyber-violet" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-              </svg>
-            }
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <!-- Live IST Clock -->
+          <div
+            class="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-full hairline-all font-mono-tech text-[11px] whitespace-nowrap"
+            style="color: var(--fg-muted);"
+            aria-label="Current time in India Standard Time">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span id="live-clock">{{ clockText() }}</span>
+          </div>
+
+          <!-- 3 Theme Dots -->
+          <div
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full hairline-all"
+            role="group"
+            aria-label="Switch Art Direction Theme">
+            <button
+              type="button"
+              (click)="selectTheme('noir')"
+              class="theme-dot w-3.5 h-3.5 rounded-full bg-[#FF4D00] transition-transform hover:scale-125"
+              [class.ring-2]="themeService.currentTheme() === 'noir'"
+              [class.ring-offset-2]="themeService.currentTheme() === 'noir'"
+              [class.ring-offset-black]="themeService.currentTheme() === 'noir'"
+              [class.ring-white]="themeService.currentTheme() === 'noir'"
+              title="Noir Studio Theme"
+              aria-label="Noir Studio Theme">
+            </button>
+            <button
+              type="button"
+              (click)="selectTheme('alabaster')"
+              class="theme-dot w-3.5 h-3.5 rounded-full bg-[#F4F3EE] border border-black/30 transition-transform hover:scale-125"
+              [class.ring-2]="themeService.currentTheme() === 'alabaster'"
+              [class.ring-offset-2]="themeService.currentTheme() === 'alabaster'"
+              [class.ring-black]="themeService.currentTheme() === 'alabaster'"
+              title="Alabaster Gallery Theme"
+              aria-label="Alabaster Gallery Theme">
+            </button>
+            <button
+              type="button"
+              (click)="selectTheme('volt')"
+              class="theme-dot w-3.5 h-3.5 rounded-full bg-[#C8FF00] transition-transform hover:scale-125"
+              [class.ring-2]="themeService.currentTheme() === 'volt'"
+              [class.ring-offset-2]="themeService.currentTheme() === 'volt'"
+              [class.ring-offset-black]="themeService.currentTheme() === 'volt'"
+              [class.ring-white]="themeService.currentTheme() === 'volt'"
+              title="Kinetic Volt Theme"
+              aria-label="Kinetic Volt Theme">
+            </button>
+          </div>
+
+          <!-- SFX Toggle -->
+          <button
+            id="sfx-toggle"
+            type="button"
+            (click)="ui.toggleSfx()"
+            class="hidden sm:inline-flex px-2.5 py-1.5 rounded-full hairline-all text-[11px] font-mono-tech uppercase tracking-wider hover:opacity-80 transition-opacity whitespace-nowrap"
+            title="Toggle Tactile UI Sound Effects">
+            SFX: <span id="sfx-state" class="ml-1">{{ ui.sfxEnabled() ? 'ON' : 'OFF' }}</span>
           </button>
 
-          <!-- Download Resume Button (Desktop) -->
-          <a 
-            href="assets/resume/resume.pdf" 
-            download="Suprabhat_Banerjee_Resume.pdf"
-            class="hidden sm:inline-flex items-center space-x-1.5 px-3 py-1.5 rounded bg-cyber-cyan/10 hover:bg-cyber-cyan/20 border border-cyber-cyan/40 text-cyber-cyan font-mono text-xs font-semibold tracking-wider hover:shadow-neon-cyan transition-all focus:outline-none focus:ring-2 focus:ring-cyber-cyan"
-            aria-label="Download Resume PDF">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          <!-- CV Trigger -->
+          <button
+            id="open-resume-btn"
+            type="button"
+            (click)="ui.openResume()"
+            class="hidden md:inline-flex items-center gap-1 px-3 py-1.5 rounded-full hairline-all text-[11px] font-mono-tech uppercase hover:opacity-80 transition-opacity whitespace-nowrap"
+            title="Open Resume Sheet">
+            <span>CV</span>
+          </button>
+
+          <!-- CLI Trigger -->
+          <button
+            id="open-cli-btn"
+            type="button"
+            (click)="ui.openCli()"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full hairline-all text-[11px] font-mono-tech uppercase hover:opacity-80 transition-opacity whitespace-nowrap"
+            title="Open Interactive CLI">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/>
             </svg>
-            <span>RESUME.PDF</span>
-          </a>
+            <span>CLI</span>
+          </button>
+
+          <!-- Command Palette Trigger -->
+          <button
+            id="open-cmd-btn"
+            type="button"
+            (click)="ui.openCmd()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-mono-tech font-medium uppercase transition-transform active:scale-95 whitespace-nowrap"
+            style="background-color: var(--accent); color: var(--accent-fg);"
+            title="Command Palette (Ctrl/Cmd+K)"
+            aria-label="Open Command Palette">
+            <span>⌘K</span>
+          </button>
 
           <!-- Mobile Menu Button -->
-          <button 
-            (click)="toggleMobileMenu()" 
-            class="md:hidden p-2 rounded-lg bg-slate-100 dark:bg-cyber-surface border border-slate-200 dark:border-cyber-border text-slate-700 dark:text-slate-300 hover:text-cyber-cyan focus:outline-none focus:ring-2 focus:ring-cyber-cyan"
-            [attr.aria-expanded]="isMobileMenuOpen()"
-            aria-label="Toggle navigation menu">
-            @if (isMobileMenuOpen()) {
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            } @else {
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            }
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            (click)="ui.openMobileMenu()"
+            class="xl:hidden p-2 rounded-full hairline-all"
+            aria-label="Open Navigation Menu">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+            </svg>
           </button>
         </div>
       </div>
+    </header>
 
-      <!-- Mobile Navigation Drawer -->
-      @if (isMobileMenuOpen()) {
-        <div class="md:hidden border-b border-cyber-border bg-cyber-bg/95 dark:bg-cyber-bg/98 px-4 pt-2 pb-6 space-y-2 animate-fadeIn">
-          <div class="text-[10px] font-mono text-cyber-cyan/70 tracking-widest px-2 py-1 border-b border-cyber-border/40">
-            NAVIGATION_PORTS //
-          </div>
-          @for (item of navItems; track item.path) {
-            <a 
-              [routerLink]="item.path" 
-              (click)="closeMobileMenu()"
-              routerLinkActive="text-cyber-cyan bg-cyber-cyan/10 border-l-2 border-cyber-cyan font-bold"
-              [routerLinkActiveOptions]="{ exact: item.path === '/' }"
-              class="flex items-center justify-between px-3 py-2 text-sm font-mono text-slate-700 dark:text-slate-300 hover:text-cyber-cyan rounded transition-colors">
-              <span>{{ item.label }}</span>
-              <span class="text-xs text-cyber-cyan/50 font-mono">{{ item.code }}</span>
+    <!-- MOBILE EDITORIAL MENU OVERLAY -->
+    @if (ui.mobileMenuOpen()) {
+      <div
+        id="mobile-overlay"
+        class="fixed inset-0 z-[55] flex flex-col justify-between p-6 backdrop-blur-xl animate-fadeIn"
+        style="background-color: var(--glass);"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile Navigation">
+        <div class="flex items-center justify-between">
+          <span class="font-mono-tech text-xs uppercase tracking-widest" style="color: var(--accent);">Navigation</span>
+          <button
+            id="close-mobile-btn"
+            type="button"
+            (click)="ui.closeMobileMenu()"
+            class="px-3 py-1.5 rounded-full hairline-all font-mono-tech text-xs uppercase">
+            Close ✕
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-4 font-syne font-extrabold text-4xl uppercase tracking-tight">
+          @for (item of navItems; track item.sectionId) {
+            <a
+              [href]="'#' + item.sectionId"
+              (click)="goToSection($event, item.sectionId); ui.closeMobileMenu()"
+              class="hover:opacity-70 transition-opacity">
+              {{ item.num }} {{ item.label }}
             </a>
           }
-          <div class="pt-3 border-t border-cyber-border/50">
-            <a 
-              href="assets/resume/resume.pdf" 
-              download="Suprabhat_Banerjee_Resume.pdf"
-              (click)="closeMobileMenu()"
-              class="w-full flex items-center justify-center space-x-2 px-4 py-2.5 rounded bg-cyber-cyan/15 border border-cyber-cyan/50 text-cyber-cyan font-mono text-xs font-bold tracking-wider">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-              </svg>
-              <span>DOWNLOAD RESUME (PDF)</span>
-            </a>
-          </div>
+        </nav>
+
+        <div class="flex flex-wrap gap-2 pt-6 hairline-t font-mono-tech text-xs uppercase">
+          <button
+            type="button"
+            (click)="ui.closeMobileMenu(); ui.openResume()"
+            class="px-4 py-2 rounded-full hairline-all">
+            View CV
+          </button>
+          <button
+            type="button"
+            (click)="ui.closeMobileMenu(); ui.openCli()"
+            class="px-4 py-2 rounded-full hairline-all">
+            Open CLI
+          </button>
+          <button
+            type="button"
+            (click)="ui.closeMobileMenu(); ui.openCmd()"
+            class="px-4 py-2 rounded-full font-medium"
+            style="background-color: var(--accent); color: var(--accent-fg);">
+            Command ⌘K
+          </button>
         </div>
-      }
-    </header>
+      </div>
+    }
   `
 })
-export class NavbarComponent {
+export class NavbarComponent implements OnInit, OnDestroy {
+  private readonly platformId = inject(PLATFORM_ID);
+  private readonly router = inject(Router);
   public readonly themeService = inject(ThemeService);
-  public isMobileMenuOpen = signal(false);
+  public readonly ui = inject(StudioUiService);
+  public readonly profile = STUDIO_PROFILE;
 
-  public readonly navItems: NavItem[] = [
-    { label: 'Home', path: '/', code: '01' },
-    { label: 'About', path: '/about', code: '02' },
-    { label: 'Skills', path: '/skills', code: '03' },
-    { label: 'Projects', path: '/projects', code: '04' },
-    { label: 'Experience', path: '/experience', code: '05' },
-    { label: 'Contact', path: '/contact', code: '06' }
+  public readonly clockText = signal('--:--:-- IST');
+  public readonly navItems: NavAnchor[] = [
+    { num: '01', label: 'Work', sectionId: 'work' },
+    { num: '02', label: 'Stack', sectionId: 'capabilities' },
+    { num: '03', label: 'Systems', sectionId: 'architecture' },
+    { num: '04', label: 'About', sectionId: 'about' },
+    { num: '05', label: 'Contact', sectionId: 'contact' }
   ];
 
-  public toggleMobileMenu(): void {
-    this.isMobileMenuOpen.update(v => !v);
+  private clockTimer: ReturnType<typeof setInterval> | null = null;
+
+  public ngOnInit(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      this.clockText.set(formatIstClock());
+      this.clockTimer = setInterval(() => {
+        this.clockText.set(formatIstClock());
+      }, 1000);
+    }
   }
 
-  public closeMobileMenu(): void {
-    this.isMobileMenuOpen.set(false);
+  public ngOnDestroy(): void {
+    if (this.clockTimer) clearInterval(this.clockTimer);
+  }
+
+  public selectTheme(theme: StudioTheme): void {
+    this.themeService.setTheme(theme);
+    this.ui.playTick(620, 0.04);
+    this.ui.showToast(`${THEME_LABELS[theme]} theme`);
+  }
+
+  public scrollTop(e: Event): void {
+    if (this.router.url === '/' || this.router.url.startsWith('/#')) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  public goToSection(e: Event, sectionId: string): void {
+    e.preventDefault();
+    const scroll = () => {
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+    };
+    if (this.router.url !== '/' && !this.router.url.startsWith('/#')) {
+      void this.router.navigate(['/']).then(() => setTimeout(scroll, 80));
+    } else {
+      scroll();
+    }
   }
 }

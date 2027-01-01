@@ -5,6 +5,7 @@
   "description": "Modern dark futuristic/technical personal portfolio web application built with Angular 22 and Tailwind CSS",
   "scripts": {
     "ng": "ng",
+    "dev": "ng serve --host 0.0.0.0 --port 3000 --disable-host-check",
     "start": "ng serve",
     "build": "ng build",
     "build:prod": "ng build --configuration production",

@@ -70,11 +70,11 @@ import { CardComponent } from '../../shared/card/card.component';
         </div>
 
         <!-- Project Hero Visual -->
-        <div class="rounded-2xl overflow-hidden border border-cyber-border bg-slate-900 shadow-cyber-card">
+        <div class="rounded-2xl overflow-hidden border border-cyber-border bg-[#08080A] shadow-cyber-card">
           <img 
             [src]="project.heroImage || project.thumbnail" 
             [alt]="project.title + ' schematic'"
-            class="w-full h-auto max-h-[460px] object-cover object-center"
+            class="w-full h-auto max-h-[560px] object-contain object-center"
           />
         </div>
 

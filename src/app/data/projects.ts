@@ -3,6 +3,123 @@ import { Project } from '../core/models/project.model';
 
 export const PROJECTS_DATA: Project[] = [
   {
+    "slug": "twiggy-genie",
+    "title": "Twiggy Genie",
+    "tagline": "AI-powered conversational food ordering platform with Google Gemini, 11 MCP tools, and deterministic safety guardrails.",
+    "description": "An AI-powered food-ordering platform built with React, Node.js, PostgreSQL, and Google Gemini for India AI Open Round 2. Features conversational ordering, 11 authenticated MCP tools, personalized recommendations, deterministic AI safety guardrails, and real-time Server-Sent Events order tracking across 120 restaurants, 3,000 dishes, and 6 cities.",
+    "featured": true,
+    "status": "completed",
+    "thumbnail": "assets/aistudio/Screenshot_2027-01-01_114430_25031d9e.png",
+    "heroImage": "assets/projects/twiggy-genie.svg",
+    "technologies": [
+      {
+        "name": "React",
+        "category": "frontend"
+      },
+      {
+        "name": "TypeScript",
+        "category": "frontend"
+      },
+      {
+        "name": "Vite",
+        "category": "frontend"
+      },
+      {
+        "name": "Tailwind CSS",
+        "category": "frontend"
+      },
+      {
+        "name": "Motion",
+        "category": "frontend"
+      },
+      {
+        "name": "Node.js",
+        "category": "backend"
+      },
+      {
+        "name": "Express.js",
+        "category": "backend"
+      },
+      {
+        "name": "Google Gemini API",
+        "category": "ai"
+      },
+      {
+        "name": "MCP SDK",
+        "category": "ai"
+      },
+      {
+        "name": "Tool Calling",
+        "category": "ai"
+      },
+      {
+        "name": "PostgreSQL",
+        "category": "database"
+      },
+      {
+        "name": "Prisma ORM",
+        "category": "database"
+      },
+      {
+        "name": "JWT",
+        "category": "security"
+      },
+      {
+        "name": "Zod",
+        "category": "security"
+      },
+      {
+        "name": "Vitest",
+        "category": "other"
+      },
+      {
+        "name": "Supertest",
+        "category": "other"
+      },
+      {
+        "name": "Playwright",
+        "category": "other"
+      },
+      {
+        "name": "Docker",
+        "category": "devops"
+      },
+      {
+        "name": "GitHub Actions",
+        "category": "devops"
+      },
+      {
+        "name": "Vercel",
+        "category": "cloud"
+      }
+    ],
+    "category": [
+      "Generative AI",
+      "AI Agents",
+      "MCP",
+      "Full-Stack"
+    ],
+    "problem": "Natural-language food ordering is difficult to automate safely because autonomous AI agents can hallucinate prices, ignore dietary restrictions or allergens, fall victim to prompt injection, or trigger unauthorized and duplicate commerce orders.",
+    "solution": "Built a multi-turn conversational AI ordering agent powered by Google Gemini function calling and 11 authenticated Model Context Protocol (MCP) tools, backed by deterministic Zod/backend validation, expiring single-use confirmation IDs, explicit human checkout approval, transactional PostgreSQL placement via Prisma, and real-time Server-Sent Events order tracking.",
+    "architecture": "React + Vite + Motion Conversational UI -> Node.js / Express API (JWT + Zod) -> Google Gemini Agent & 11 Authenticated MCP Tools -> Deterministic Safety Guardrails & Single-Use Confirmation IDs -> PostgreSQL + Prisma ORM (120 Restaurants, 3,000 Dishes, 6 Cities) -> Server-Sent Events Live Order Tracking.",
+    "challenges": [
+      "Ensuring an autonomous AI agent could execute commerce operations safely via centralized backend guardrails, transaction-based order placement, expiring single-use confirmation IDs, and explicit human checkout confirmation.",
+      "Defending multi-turn Gemini tool-calling conversations against prompt injection while enforcing user-specific data isolation and allergen/dietary safety constraints.",
+      "Improving AI task success rate from 62.5% to 87.5% across 40 evaluation intents through iterative evaluation and refined tool orchestration without relaxing safety checks.",
+      "Verifying end-to-end reliability across both Windows and Linux GitHub-hosted Playwright runners (4 hosted tests passed 3 consecutive times each)."
+    ],
+    "outcomes": [
+      "Scaled catalog coverage to 120 restaurants, 3,000 menu items, and 6 supported cities with personalized budget, dietary, allergen, cuisine, and delivery-time recommendations.",
+      "Shipped 11 authenticated Model Context Protocol (MCP) tools supporting both integrated commerce workflows and external AI assistants.",
+      "Raised AI task success rate from 62.5% to 87.5% across 40 evaluation intents with 0 detected evaluation safety violations.",
+      "Achieved 30/30 passing automated Vitest tests and 24/24 passing GitHub-hosted Playwright browser checks across Windows and Linux CI runners."
+    ],
+    "githubUrl": "https://github.com/SuprabhatKumar99/twiggy-genie",
+    "liveUrl": "",
+    "startDate": "",
+    "endDate": ""
+  },
+  {
     "slug": "task-management",
     "title": "Task Management System",
     "tagline": "A full-stack task management platform for organizing and tracking work efficiently.",

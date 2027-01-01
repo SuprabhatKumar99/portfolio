@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" fill="none">
+  <defs>
+    <radialGradient id="tg-glow" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#FF4D00" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#11131A" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#08080A" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="tg-card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14161F"/>
+      <stop offset="100%" stop-color="#0C0D12"/>
+    </linearGradient>
+    <pattern id="tg-grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="rgba(244,244,240,0.05)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#tg-glow)"/>
+  <rect width="1200" height="750" fill="url(#tg-grid)"/>
+
+  <!-- Header metadata -->
+  <rect x="72" y="58" width="234" height="32" rx="16" fill="rgba(255,77,0,0.12)" stroke="rgba(255,77,0,0.45)"/>
+  <circle cx="92" cy="74" r="4" fill="#FF4D00"/>
+  <text x="106" y="79" fill="#FF4D00" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="600" letter-spacing="1.4">INDIA AI OPEN · ROUND 2</text>
+
+  <text x="1128" y="79" text-anchor="end" fill="#8E8E98" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" letter-spacing="1.5">GEMINI · 11 MCP TOOLS · SSE</text>
+
+  <!-- Title -->
+  <text x="72" y="154" fill="#F4F4F0" font-family="Syne, Inter, sans-serif" font-size="58" font-weight="800" letter-spacing="-1.5">TWIGGY GENIE</text>
+  <text x="72" y="192" fill="#9898A3" font-family="Inter, sans-serif" font-size="21">AI-Powered Conversational Food Ordering Platform</text>
+
+  <!-- Architecture Topology Cards -->
+  <!-- 1: Chat Client -->
+  <rect x="72" y="256" width="248" height="222" rx="18" fill="url(#tg-card)" stroke="rgba(244,244,240,0.16)"/>
+  <text x="98" y="294" fill="#FF4D00" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="1.4">01 / CLIENT</text>
+  <text x="98" y="324" fill="#F4F4F0" font-family="Inter, sans-serif" font-size="20" font-weight="700">Conversational UI</text>
+  <rect x="98" y="346" width="196" height="36" rx="10" fill="rgba(244,244,240,0.06)"/>
+  <text x="112" y="369" fill="#D4D4DC" font-family="Inter, sans-serif" font-size="12">“High-protein dinner under ₹400”</text>
+  <rect x="98" y="394" width="196" height="36" rx="10" fill="rgba(255,77,0,0.12)" stroke="rgba(255,77,0,0.35)"/>
+  <text x="112" y="417" fill="#FFB28E" font-family="Inter, sans-serif" font-size="12">Allergen-safe · Cart ready</text>
+  <text x="98" y="458" fill="#8E8E98" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">React · TS · Vite · Motion</text>
+
+  <!-- Connector 1 -->
+  <line x1="322" y1="367" x2="404" y2="367" stroke="#FF4D00" stroke-width="2" stroke-dasharray="6 6"/>
+  <polygon points="408,367 397,361 397,373" fill="#FF4D00"/>
+
+  <!-- 2: Gemini Agent + MCP -->
+  <rect x="412" y="236" width="376" height="262" rx="20" fill="url(#tg-card)" stroke="#FF4D00" stroke-width="1.8"/>
+  <text x="442" y="276" fill="#FF4D00" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="1.4">02 / ORCHESTRATION ENGINE</text>
+  <text x="442" y="310" fill="#F4F4F0" font-family="Inter, sans-serif" font-size="24" font-weight="700">Gemini Agent + MCP</text>
+
+  <rect x="442" y="334" width="150" height="58" rx="12" fill="rgba(255,77,0,0.1)" stroke="rgba(255,77,0,0.32)"/>
+  <text x="517" y="361" text-anchor="middle" fill="#F4F4F0" font-family="JetBrains Mono, ui-monospace, monospace" font-size="18" font-weight="700">11 Tools</text>
+  <text x="517" y="380" text-anchor="middle" fill="#FFB28E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">AUTHENTICATED MCP</text>
+
+  <rect x="608" y="334" width="150" height="58" rx="12" fill="rgba(16,185,129,0.1)" stroke="rgba(16,185,129,0.35)"/>
+  <text x="683" y="361" text-anchor="middle" fill="#34D399" font-family="JetBrains Mono, ui-monospace, monospace" font-size="18" font-weight="700">0 Violations</text>
+  <text x="683" y="380" text-anchor="middle" fill="#6EE7B7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">SAFETY GUARDRAILS</text>
+
+  <rect x="442" y="408" width="316" height="44" rx="10" fill="rgba(244,244,240,0.05)" stroke="rgba(244,244,240,0.1)"/>
+  <text x="600" y="434" text-anchor="middle" fill="#E4E4EA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5">Deterministic Validation · Single-Use Confirm ID</text>
+  <text x="442" y="478" fill="#8E8E98" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Node.js · Express · Zod · JWT · SSE</text>
+
+  <!-- Connector 2 -->
+  <line x1="790" y1="367" x2="872" y2="367" stroke="#FF4D00" stroke-width="2" stroke-dasharray="6 6"/>
+  <polygon points="876,367 865,361 865,373" fill="#FF4D00"/>
+
+  <!-- 3: Commerce Data + Live SSE -->
+  <rect x="880" y="256" width="248" height="222" rx="18" fill="url(#tg-card)" stroke="rgba(244,244,240,0.16)"/>
+  <text x="906" y="294" fill="#FF4D00" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="1.4">03 / DATA &amp; STREAM</text>
+  <text x="906" y="324" fill="#F4F4F0" font-family="Inter, sans-serif" font-size="20" font-weight="700">PostgreSQL + SSE</text>
+  <text x="906" y="362" fill="#E4E4EA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">120 Restaurants</text>
+  <text x="906" y="390" fill="#E4E4EA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">3,000 Menu Items</text>
+  <text x="906" y="418" fill="#E4E4EA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">6 Supported Cities</text>
+  <text x="906" y="458" fill="#8E8E98" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Prisma ORM · Transactions</text>
+
+  <!-- Bottom Metrics Strip -->
+  <line x1="72" y1="548" x2="1128" y2="548" stroke="rgba(244,244,240,0.12)"/>
+
+  <text x="72" y="596" fill="#8E8E98" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="1.2">TASK SUCCESS RATE</text>
+  <text x="72" y="644" fill="#FF4D00" font-family="Syne, Inter, sans-serif" font-size="44" font-weight="800">87.5%</text>
+  <text x="72" y="672" fill="#9898A3" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">Up from 62.5% · 40 intents</text>
+
+  <text x="360" y="596" fill="#8E8E98" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="1.2">EVAL SAFETY VIOLATIONS</text>
+  <text x="360" y="644" fill="#34D399" font-family="Syne, Inter, sans-serif" font-size="44" font-weight="800">0</text>
+  <text x="360" y="672" fill="#9898A3" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">Deterministic guardrails</text>
+
+  <text x="648" y="596" fill="#8E8E98" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="1.2">VITEST UNIT SUITE</text>
+  <text x="648" y="644" fill="#F4F4F0" font-family="Syne, Inter, sans-serif" font-size="44" font-weight="800">30/30</text>
+  <text x="648" y="672" fill="#9898A3" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">Supertest · Zod contracts</text>
+
+  <text x="936" y="596" fill="#8E8E98" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="1.2">HOSTED PLAYWRIGHT CI</text>
+  <text x="936" y="644" fill="#F4F4F0" font-family="Syne, Inter, sans-serif" font-size="44" font-weight="800">24/24</text>
+  <text x="936" y="672" fill="#9898A3" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">Windows &amp; Linux runners</text>
+</svg>

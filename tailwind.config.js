@@ -7,27 +7,41 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        studio: {
+          bg: 'var(--bg)',
+          elevated: 'var(--bg-elevated)',
+          fg: 'var(--fg)',
+          muted: 'var(--fg-muted)',
+          accent: 'var(--accent)',
+          'accent-fg': 'var(--accent-fg)',
+          line: 'var(--line)',
+          'line-strong': 'var(--line-strong)',
+          glass: 'var(--glass)'
+        },
+        // Map legacy cyber-* tokens to active studio CSS variables so secondary routes stay cohesive
         cyber: {
-          bg: '#05070D',
-          surface: '#0B0F19',
-          card: '#111827',
-          border: '#1E293B',
-          cyan: '#00F0FF',
+          bg: 'var(--bg)',
+          surface: 'var(--bg-elevated)',
+          card: 'var(--bg-elevated)',
+          border: 'var(--line-strong)',
+          cyan: 'var(--accent)',
           emerald: '#10B981',
-          violet: '#8B5CF6',
+          violet: 'var(--accent)',
           amber: '#F59E0B',
           rose: '#F43F5E',
-          dim: '#94A3B8',
-          text: '#F8FAFC'
+          dim: 'var(--fg-muted)',
+          text: 'var(--fg)'
         }
       },
       fontFamily: {
+        syne: ['Syne', 'sans-serif'],
+        serif: ['Instrument Serif', 'Georgia', 'serif'],
         mono: ['JetBrains Mono', 'Fira Code', 'ui-monospace', 'monospace'],
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
       },
       backgroundImage: {
-        'cyber-grid': 'radial-gradient(circle at 1px 1px, rgba(0, 240, 255, 0.08) 1px, transparent 0)',
-        'scanline-pattern': 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 240, 255, 0.03) 3px, transparent 4px)',
+        'cyber-grid': 'none',
+        'scanline-pattern': 'none',
       },
       boxShadow: {
         'neon-cyan': '0 0 20px -3px rgba(0, 240, 255, 0.4)',
